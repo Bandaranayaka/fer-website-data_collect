@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facial Emotion Recognition Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-light: #dbeafe;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-300: #d1d5db;
+      --gray-500: #6b7280;
+      --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --glass-bg: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --shadow-glass: 0 8px 32px rgba(31, 38, 135, 0.37);
+      --shadow-elevated: 0 20px 40px rgba(0, 0, 0, 0.1);
+      --animation-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      --animation-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--gradient-primary);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-30px) rotate(120deg); }
+      66% { transform: translateY(30px) rotate(240deg); }
+    }
+    .main-content {
+      backdrop-filter: blur(10px);
+      min-height: 100vh;
+      position: relative;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+      animation: slideInUp 0.8s var(--animation-bounce);
+      position: relative;
+      overflow: hidden;
+    }
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(60px) scale(0.95);}
+      to { opacity: 1; transform: translateY(0) scale(1);}
+    }
+    @keyframes shimmer {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 50%, #e0f2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      animation: fadeInDown 0.8s var(--animation-smooth) 0.2s both;
+      line-height: 1.2;
+    }
+    .hero-subtitle {
+      text-align: center;
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 3rem;
+      font-weight: 400;
+      animation: fadeInDown 0.8s var(--animation-smooth) 0.4s both;
+    }
+    .consent-box {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      animation: fadeInUp 0.8s var(--animation-smooth) 0.6s both;
+      position: relative;
+      overflow: hidden;
+    }
+    .consent-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--gradient-accent);
+    }
+    .consent-box h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .consent-box h2::before {
+      content: '🛡️';
+      font-size: 1.2rem;
+    }
+    .consent-box p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--gray-700);
+      margin-bottom: 1.5rem;
+    }
+    .google-form-section {
+      margin: 2rem 0 1.5rem 0;
+      padding: 1.2rem 1rem 1.5rem 1rem;
+      background: rgba(245, 245, 245, 0.96);
+      border-radius: 18px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 2px 16px rgba(66,133,244,0.08);
+      text-align: center;
+    }
+    .google-form-section h3 {
+      color: #3B82F6;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .google-form-section p {
+      color: #374151;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .google-form-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: linear-gradient(90deg, #4285F4 0%, #34A853 50%, #FBBC05 80%, #EA4335 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 0.9rem 2.1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(66,133,244,0.08);
+      transition: background 0.25s, transform 0.15s;
+      text-decoration: none;
+      outline: none;
+    }
+    .google-form-btn:hover, .google-form-btn:focus {
+      background: #4285F4;
+      color: #fff;
+      transform: scale(1.04);
+      outline: 2px solid #4285F4;
+    }
+    .consent-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      cursor: pointer;
+      padding: 1rem;
+      border-radius: 12px;
+      transition: all 0.3s var(--animation-smooth);
+      border: 2px solid transparent;
+    }
+    .consent-checkbox:hover {
+      background: rgba(59, 130, 246, 0.05);
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+    .consent-checkbox input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      transform: scale(1.2);
+    }
+    .consent-checkbox label {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--gray-800);
+      cursor: pointer;
+      line-height: 1.5;
+    }
+    .instructions {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      animation: fadeInUp 0.8s var(--animation-smooth) 0.8s both;
+      position: relative;
+      overflow: hidden;
+    }
+    .instructions::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--gradient-secondary);
+    }
+    .instructions h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .instructions h2::before {
+      content: '📋';
+      font-size: 1.2rem;
+    }
+    .instructions ul {
+      list-style: none;
+      padding: 0;
+    }
+    .instructions li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      border-radius: 12px;
+      transition: all 0.3s var(--animation-smooth);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    .instructions li:hover {
+      background: rgba(59, 130, 246, 0.05);
+      transform: translateX(4px);
+    }
+    .instructions li::before {
+      content: '✨';
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .timer-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.8s var(--animation-smooth) 1s both;
+    }
+    .timer-box {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      font-weight: 600;
+      transform: scale(0);
+      transition: all 0.5s var(--animation-bounce);
+    }
+    .timer-box.active { transform: scale(1);}
+    .timer-icon {
+      color: var(--primary);
+      font-size: 1.3rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .timer-text {
+      font-size: 1.1rem;
+      color: var(--gray-700);
+    }
+    .timer-display {
+      font-family: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      min-width: 80px;
+      text-align: center;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .start-button-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+      animation: fadeInUp 0.8s var(--animation-smooth) 1.2s both;
+    }
+    #startBtn {
+      background: var(--gradient-accent);
+      color: white;
+      border: none;
+      padding: 1.2rem 3rem;
+      border-radius: 16px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-elevated);
+      transition: all 0.3s var(--animation-smooth);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    #startBtn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+    #startBtn:hover::before { left: 100%; }
+    #startBtn:hover:not(:disabled) {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
+    #startBtn:active:not(:disabled) { transform: translateY(-2px) scale(1.02);}
+    #startBtn:disabled {
+      background: var(--gray-300);
+      color: var(--gray-500);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    #startBtn:disabled::before { display: none;}
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      animation: fadeIn 0.8s var(--animation-smooth) 1.6s both;
+    }
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--gradient-accent);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow-elevated);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      transform: translateX(100%);
+      transition: transform 0.3s var(--animation-smooth);
+    }
+    .notification.show { transform: translateX(0);}
+    .notification.success { background: linear-gradient(135deg, #10b981, #059669);}
+    .notification.error { background: linear-gradient(135deg, #ef4444, #dc2626);}
+    @media (max-width: 768px) {
+      .container { margin: 1rem; padding: 1.5rem; }
+      h1 { font-size: 2rem; }
+      .hero-subtitle { font-size: 1rem; }
+      .consent-box, .instructions { padding: 1.5rem; }
+      .timer-box { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1rem; }
+      #startBtn { padding: 1rem 2rem; font-size: 1.1rem; }
+    }
+    @media (max-width: 480px) {
+      .container { margin: 0.5rem; padding: 1rem; }
+      h1 { font-size: 1.8rem; }
+      .consent-box, .instructions { padding: 1rem; }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    *:focus {
+      outline: 3px solid rgba(59, 130, 246, 0.5);
+      outline-offset: 2px;
+    }
+    .loading {
+      position: relative;
+    }
+    .loading::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 20px; height: 20px;
+      margin: -10px 0 0 -10px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg);}
+      100% { transform: rotate(360deg);}
+    }
+  </style>
+</head>
+<body>
+  <div class="main-content" tabindex="-1">
+    <div class="container" role="main" aria-labelledby="main-title">
+      <h1 id="main-title">Facial Emotion Recognition Study</h1>
+      <p class="hero-subtitle">Emotion analysis through natural video interactions</p>
+      
+      <section class="consent-box" aria-labelledby="consent-title">
+        <h2 id="consent-title">Research Consent</h2>
+        <p>
+          By participating in this study, you consent to your facial expressions being recorded via webcam while you view a series of short social media videos. All data will be kept confidential and used only for research purposes. Your participation helps advance emotion recognition technology.
+        </p>
+        <!-- Google Consent Form Section -->
+        <div class="google-form-section">
+          <h3>
+            <i class="fab fa-google" style="color:#ea4335"></i>
+            Consent via Google Form
+          </h3>
+          <p>You can provide your consent using our secure Google Form. This is mandatory to participate in the study.</p>
+          <a class="google-form-btn" href="https://forms.gle/qW6Wg3P7Jg9M2gmG8" target="_blank" rel="noopener">
+            <i class="fab fa-google"></i>
+            Fill Google Consent Form
+          </a>
+        </div>
+        <!-- End Google Consent Form Section -->
+        <div class="consent-checkbox">
+          <input type="checkbox" id="consent" />
+          <label for="consent">
+            I have read and understood the above information and consent to participate in this research study.
+          </label>
+        </div>
+      </section>
+
+      <section class="instructions" aria-labelledby="instructions-title">
+        <h2 id="instructions-title">Study Instructions</h2>
+        <ul>
+          <li>Ensure your webcam is on and you are clearly visible in good lighting</li>
+          <li>Watch each video carefully and react naturally to the content</li>
+          <li>Complete all videos on each page before proceeding to the next</li>
+          <li>Click the <strong>Next</strong> button after finishing each emotion set</li>
+          <li>There are 6 emotion categories with 3 videos each (18 total videos)</li>
+          <li>The entire study takes approximately 3 - 5 minutes to complete</li>
+        </ul>
+      </section>
+
+      <div class="timer-container">
+        <div class="timer-box" id="timerBox" aria-live="polite">
+          <i class="fas fa-clock timer-icon"></i>
+          <span class="timer-text">Session Time:</span>
+          <div class="timer-display" id="timer">00:00</div>
+        </div>
+      </div>
+
+      <div class="start-button-container">
+        <button id="startBtn" disabled aria-disabled="true">
+          <i class="fas fa-play" style="margin-right: 0.5rem;"></i>
+          Start Study
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      <i class="fas fa-copyright" style="margin-right: 0.5rem;"></i>
+      2025 Sri Lankan Cross-Regional FER Research
+    </footer>
+  </div>
+
+  <script>
+    // Enhanced consent and timer logic with modern interactions
+    const consentBox = document.getElementById('consent');
+    const startBtn = document.getElementById('startBtn');
+    const timerBox = document.getElementById('timerBox');
+    const timer = document.getElementById('timer');
+    let interval;
+    let sessionStartTime = null;
+
+    // Notification system
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'}"></i>
+        <span>${message}</span>
+      `;
+      document.body.appendChild(notification);
+      setTimeout(() => { notification.classList.add('show'); }, 100);
+      setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => {
+          if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+          }
+        }, 300);
+      }, 4000);
+    }
+
+    consentBox.addEventListener('change', function() {
+      const isChecked = this.checked;
+      startBtn.disabled = !isChecked;
+      startBtn.setAttribute('aria-disabled', !isChecked);
+      if (isChecked) {
+        timerBox.classList.add('active');
+        sessionStartTime = Date.now();
+        let sec = 0;
+        timer.textContent = '00:00';
+        clearInterval(interval);
+        interval = setInterval(() => {
+          sec++;
+          let min = Math.floor(sec / 60);
+          let s = sec % 60;
+          timer.textContent = (min < 10 ? '0' : '') + min + ':' + (s < 10 ? '0' : '') + s;
+        }, 1000);
+        showNotification('Consent provided! You can now start the study.', 'success');
+        startBtn.style.animation = 'pulse 2s infinite';
+      } else {
+        timerBox.classList.remove('active');
+        clearInterval(interval);
+        timer.textContent = '00:00';
+        sessionStartTime = null;
+        startBtn.style.animation = '';
+        showNotification('Please provide consent to participate in the study.', 'error');
+      }
+    });
+
+    startBtn.addEventListener('click', function() {
+      if (this.disabled) return;
+      this.classList.add('loading');
+      this.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem;"></i>Loading...';
+      showNotification('Redirecting to the first video set...', 'info');
+      setTimeout(() => { window.location.href = 'video1.html'; }, 1500);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && document.activeElement === startBtn && !startBtn.disabled) startBtn.click();
+      if (e.key === ' ' && document.activeElement === consentBox) {
+        e.preventDefault();
+        consentBox.checked = !consentBox.checked;
+        consentBox.dispatchEvent(new Event('change'));
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(() => { showNotification('Welcome to the Facial Emotion Recognition Study!', 'info'); }, 2000);
+      document.documentElement.style.scrollBehavior = 'smooth';
+    });
+
+    if ('performance' in window) {
+      window.addEventListener('load', () => {
+        const loadTime = performance.now();
+        console.log(`Page loaded in ${Math.round(loadTime)}ms`);
+      });
+    }
+
+    window.addEventListener('beforeunload', () => {
+      clearInterval(interval);
+      if (sessionStartTime) {
+        const sessionDuration = Date.now() - sessionStartTime;
+        localStorage.setItem('fer-session-duration', sessionDuration);
+      }
+    });
+  </script>
+</body>
+</html>

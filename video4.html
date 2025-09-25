@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video 4 of 6: Fear | FER Study</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script defer src="sidebar.js"></script>
+  <style>
+    :root {
+      --primary: #3B82F6;
+      --primary-light: #DBEAFE;
+      --primary-dark: #1D4ED8;
+      --accent: #0ea5e9;
+      --fear-accent: #0ea5e9;
+      --fear-secondary: #a21caf;
+      --success: #10B981;
+      --success-light: #D1FAE5;
+      --warning: #F59E0B;
+      --error: #EF4444;
+      --gray-50: #F9FAFB;
+      --gray-100: #F3F4F6;
+      --gray-200: #E5E7EB;
+      --gray-300: #D1D5DB;
+      --gray-400: #9CA3AF;
+      --gray-500: #6B7280;
+      --gray-600: #4B5563;
+      --gray-700: #374151;
+      --gray-800: #1F2937;
+      --gray-900: #111827;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --animation-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      --animation-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--gray-800);
+      background: linear-gradient(135deg, #0ea5e9 0%, #a21caf 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(14,165,233, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(162,28,175, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(59,130,246, 0.2) 0%, transparent 50%);
+      animation: fearFloat 15s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+    @keyframes fearFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      25% { transform: translateY(-20px) rotate(90deg) scale(1.1); }
+      50% { transform: translateY(20px) rotate(180deg) scale(0.9); }
+      75% { transform: translateY(-10px) rotate(270deg) scale(1.05); }
+    }
+    .main-content {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      flex: 1;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeInDown 0.8s ease-out;
+    }
+    .page-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: white;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    .emotion-label {
+      background: linear-gradient(135deg, var(--fear-accent), var(--fear-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 800;
+      text-shadow: none;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    }
+    .instructions {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-lg);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .instructions::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, var(--fear-accent), var(--fear-secondary));
+    }
+    .timer-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 3rem;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+    .timer-box {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-xl);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(15px);
+      font-weight: 500;
+    }
+    .timer-icon {
+      color: var(--fear-accent);
+      font-size: 1.2rem;
+      animation: fearPulse 2s infinite;
+    }
+    @keyframes fearPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); color: var(--fear-secondary); }
+    }
+    .timer-text {
+      font-size: 1.1rem;
+      color: var(--gray-700);
+    }
+    .timer-display {
+      font-family: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--fear-accent);
+      background: rgba(14, 165, 233, 0.1);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-md);
+      min-width: 80px;
+      text-align: center;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+    .video-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-xl);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      animation: slideInUp 0.6s var(--animation-bounce);
+    }
+    .video-card:nth-child(1) { animation-delay: 0.1s; }
+    .video-card:nth-child(2) { animation-delay: 0.3s; }
+    .video-card:nth-child(3) { animation-delay: 0.5s; }
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(60px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .video-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.3);
+    }
+    .video-card.completed {
+      border: 2px solid var(--success);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(255, 255, 255, 0.95));
+    }
+    .video-card.next-pulse {
+      animation: fearPulseCard 2s infinite;
+      border: 2px solid var(--fear-accent);
+    }
+    @keyframes fearPulseCard {
+      0% {
+        box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 20px rgba(14, 165, 233, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(14, 165, 233, 0);
+      }
+    }
+    .completion-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-lg);
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 10;
+      box-shadow: var(--shadow-lg);
+      animation: bounceIn 0.6s ease-out;
+      display: none;
+    }
+    .video-card.completed .completion-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    @keyframes bounceIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+      70% {
+        transform: scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .video-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 9/16;
+      background: var(--gray-100);
+      margin-bottom: 1rem;
+    }
+    .video-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      transition: all 0.3s ease;
+    }
+    .video-card video:focus {
+      outline: 3px solid var(--fear-accent);
+      outline-offset: 2px;
+    }
+    .video-title {
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--gray-800);
+    }
+    .video-number {
+      background: linear-gradient(135deg, var(--fear-accent), var(--fear-secondary));
+      color: white;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 0 auto 0.5rem;
+    }
+    .progress-section {
+      margin-bottom: 3rem;
+      animation: fadeInUp 0.8s ease-out 0.6s both;
+    }
+    .progress-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-xl);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, var(--fear-accent), var(--fear-secondary));
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .progress-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--gray-800);
+    }
+    .progress-counter {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--gray-600);
+    }
+    .progress-bar-container {
+      width: 100%;
+      height: 12px;
+      background: var(--gray-200);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--fear-accent), var(--fear-secondary));
+      border-radius: 6px;
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%);}
+      100% { transform: translateX(100%);}
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      animation: fadeInUp 0.8s ease-out 0.8s both;
+    }
+    .nav-button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: var(--radius-lg);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    .nav-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+    .nav-button:hover::before {
+      left: 100%;
+    }
+    .nav-button.previous {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--gray-700);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .nav-button.previous:hover {
+      background: rgba(255, 255, 255, 1);
+      transform: translateX(-4px);
+    }
+    .nav-button.next {
+      background: linear-gradient(135deg, var(--fear-accent), var(--fear-secondary));
+      color: white;
+      border: 1px solid var(--fear-accent);
+    }
+    .nav-button.next:hover:not(.disabled) {
+      transform: translateX(4px);
+      box-shadow: 0 15px 35px -5px rgba(14, 165, 233, 0.4);
+    }
+    .nav-button.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+      background: var(--gray-300);
+      color: var(--gray-500);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @media (max-width: 768px) {
+      .container { padding: 1rem; }
+      .video-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .video-card { padding: 1rem; }
+      .navigation { flex-direction: column; gap: 1rem; }
+      .nav-button { width: 100%; justify-content: center; }
+      .timer-box { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .progress-header { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .page-title { font-size: 1.8rem; }
+      .instructions { padding: 1rem; font-size: 1rem; }
+      .timer-box { padding: 1rem; }
+      .video-card { padding: 0.75rem; }
+    }
+    .video-card:focus-within {
+      outline: 3px solid var(--fear-accent);
+      outline-offset: 2px;
+    }
+    .loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      margin: -10px 0 0 -10px;
+      border: 2px solid var(--gray-300);
+      border-top: 2px solid var(--fear-accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg);}
+      100% { transform: rotate(360deg);}
+    }
+    ::-webkit-scrollbar { width: 8px;}
+    ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1);}
+    ::-webkit-scrollbar-thumb { background: rgba(14, 165, 233, 0.5); border-radius: 4px;}
+    ::-webkit-scrollbar-thumb:hover { background: rgba(14, 165, 233, 0.7);}
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--fear-accent), var(--fear-secondary));
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      transform: translateX(100%);
+      transition: transform 0.3s var(--animation-smooth);
+    }
+    .notification.show { transform: translateX(0);}
+    .notification.success { background: linear-gradient(135deg, #10b981, #059669);}
+    .notification.error { background: linear-gradient(135deg, #ef4444, #dc2626);}
+  </style>
+</head>
+<body>
+  <div class="main-content">
+    <main class="container" role="main">
+      <header class="header">
+        <h1 class="page-title">
+          Video 4 of 6: <span class="emotion-label">Fear</span>
+        </h1>
+        <div class="instructions">
+          <i class="fas fa-info-circle" style="color: var(--fear-accent); margin-right: 0.5rem;"></i>
+          <strong>Instructions:</strong> Watch all three vertical videos below showing fear expressions. Each card will mark as watched when completed. The <strong>Next</strong> button will unlock after all videos are finished.
+        </div>
+      </header>
+      <section class="timer-container">
+        <div class="timer-box" aria-live="polite">
+          <i class="fas fa-clock timer-icon"></i>
+          <span class="timer-text">Time on this page:</span>
+          <div class="timer-display" id="timer">00:00</div>
+        </div>
+      </section>
+      <section class="video-grid" aria-label="Fear Emotion Video Set">
+        <div class="video-card" id="card1">
+          <div class="completion-badge">
+            <i class="fas fa-check"></i>
+            <span>Watched</span>
+          </div>
+          <div class="video-number">1</div>
+          <div class="video-wrapper">
+            <video 
+              id="video1" 
+              controls 
+              preload="metadata" 
+              src="Upload/Videos/Fear/1.mp4"
+              poster="Upload/Images/Fear/1.jpg"
+              tabindex="0" 
+              aria-label="Fear Video 1"
+            ></video>
+          </div>
+          <h3 class="video-title">Fear Expression 1</h3>
+        </div>
+        <div class="video-card" id="card2">
+          <div class="completion-badge">
+            <i class="fas fa-check"></i>
+            <span>Watched</span>
+          </div>
+          <div class="video-number">2</div>
+          <div class="video-wrapper">
+            <video 
+              id="video2" 
+              controls 
+              preload="metadata" 
+              src="Upload/Videos/Fear/2.mp4"
+              poster="Upload/Images/Fear/2.jpg"
+              tabindex="0" 
+              aria-label="Fear Video 2"
+            ></video>
+          </div>
+          <h3 class="video-title">Fear Expression 2</h3>
+        </div>
+        <div class="video-card" id="card3">
+          <div class="completion-badge">
+            <i class="fas fa-check"></i>
+            <span>Watched</span>
+          </div>
+          <div class="video-number">3</div>
+          <div class="video-wrapper">
+            <video 
+              id="video3" 
+              controls 
+              preload="metadata" 
+              src="Upload/Videos/Fear/3.mp4"
+              poster="Upload/Images/Fear/3.jpg"
+              tabindex="0" 
+              aria-label="Fear Video 3"
+            ></video>
+          </div>
+          <h3 class="video-title">Fear Expression 3</h3>
+        </div>
+      </section>
+      <section class="progress-section">
+        <div class="progress-container" aria-label="Progress">
+          <div class="progress-header">
+            <h3 class="progress-title">
+              <i class="fas fa-chart-line" style="margin-right: 0.5rem; color: var(--fear-accent);"></i>
+              Progress
+            </h3>
+            <div class="progress-counter">
+              <span id="progressCount">0</span> of 3 videos completed
+            </div>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+      <nav class="navigation" aria-label="Page Navigation">
+        <a class="nav-button previous" href="video3.html">
+          <i class="fas fa-chevron-left"></i>
+          Previous
+        </a>
+        <a class="nav-button next disabled" href="video5.html" id="nextBtn" aria-disabled="true">
+          Next
+          <i class="fas fa-chevron-right"></i>
+        </a>
+      </nav>
+    </main>
+    <footer>
+      <i class="fas fa-copyright" style="margin-right: 0.5rem;"></i>
+      2025 Sri Lankan Cross-Regional FER Research
+    </footer>
+  </div>
+  <script>
+    // Timer
+    let seconds = 0;
+    const timerDisplay = document.getElementById('timer');
+    function updateTimer() {
+      seconds++;
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = seconds % 60;
+      const formattedTime = `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      timerDisplay.textContent = formattedTime;
+    }
+    const timerInterval = setInterval(updateTimer, 1000);
+    // Video logic
+    const videos = [
+      document.getElementById('video1'),
+      document.getElementById('video2'),
+      document.getElementById('video3')
+    ];
+    const cards = [
+      document.getElementById('card1'),
+      document.getElementById('card2'),
+      document.getElementById('card3')
+    ];
+    const progressBar = document.getElementById('progressBar');
+    const progressCount = document.getElementById('progressCount');
+    const nextBtn = document.getElementById('nextBtn');
+    let videosCompleted = [false, false, false];
+    let currentActiveVideo = null;
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'}"></i>
+        <span>${message}</span>
+      `;
+      document.body.appendChild(notification);
+      setTimeout(() => { notification.classList.add('show'); }, 100);
+      setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => {
+          if (notification.parentNode) notification.parentNode.removeChild(notification);
+        }, 300);
+      }, 5000);
+    }
+    function updateProgress() {
+      const completedCount = videosCompleted.filter(Boolean).length;
+      const progressPercentage = (completedCount / videos.length) * 100;
+      progressBar.style.width = `${progressPercentage}%`;
+      progressCount.textContent = completedCount;
+      cards.forEach((card, index) => {
+        const isCompleted = videosCompleted[index];
+        card.classList.toggle('completed', isCompleted);
+        card.classList.remove('next-pulse');
+        if (isCompleted) card.style.animation = 'bounceIn 0.6s ease-out';
+      });
+      const nextUnwatchedIndex = videosCompleted.indexOf(false);
+      if (nextUnwatchedIndex !== -1) {
+        cards[nextUnwatchedIndex].classList.add('next-pulse');
+      }
+      if (completedCount === videos.length) {
+        nextBtn.classList.remove('disabled');
+        nextBtn.removeAttribute('aria-disabled');
+        nextBtn.style.animation = 'bounceIn 0.6s ease-out';
+        showNotification('All fear emotion videos completed! You can now proceed to the next section.', 'success');
+      }
+    }
+    videos.forEach((video, index) => {
+      video.addEventListener('ended', () => {
+        if (!videosCompleted[index]) {
+          videosCompleted[index] = true;
+          updateProgress();
+          showNotification(`Fear video ${index + 1} completed!`, 'success');
+          const nextIndex = videosCompleted.indexOf(false);
+          if (nextIndex !== -1) {
+            setTimeout(() => {
+              videos[nextIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 1000);
+          }
+        }
+      });
+      video.addEventListener('play', () => {
+        currentActiveVideo = index;
+        videos.forEach((v, i) => {
+          if (i !== index && !v.paused) v.pause();
+        });
+        cards[index].classList.remove('next-pulse');
+      });
+      video.addEventListener('pause', () => {
+        if (currentActiveVideo === index) currentActiveVideo = null;
+      });
+      video.addEventListener('focus', () => {
+        cards[index].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+      });
+      video.addEventListener('loadstart', () => {
+        cards[index].classList.add('loading');
+      });
+      video.addEventListener('loadeddata', () => {
+        cards[index].classList.remove('loading');
+      });
+      video.addEventListener('error', () => {
+        cards[index].classList.remove('loading');
+        showNotification(`Error loading video ${index + 1}. Please try refreshing the page.`, 'error');
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' && currentActiveVideo !== null && currentActiveVideo > 0) {
+        videos[currentActiveVideo - 1].focus();
+      } else if (e.key === 'ArrowRight' && currentActiveVideo !== null && currentActiveVideo < videos.length - 1) {
+        videos[currentActiveVideo + 1].focus();
+      } else if (e.key === 'Enter' && document.activeElement === nextBtn && !nextBtn.classList.contains('disabled')) {
+        nextBtn.click();
+      }
+    });
+    function initialize() {
+      updateProgress();
+      cards.forEach((card, index) => {
+        card.style.animation = `slideInUp 0.6s var(--animation-bounce) ${0.1 + index * 0.2}s both`;
+      });
+      setTimeout(() => {
+        showNotification('Welcome to the fear emotion videos! Please watch all three videos to proceed.', 'info');
+      }, 1000);
+    }
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.style.animation = 'fadeInUp 0.6s ease-out';
+      });
+    }, observerOptions);
+    cards.forEach(card => observer.observe(card));
+    document.addEventListener('DOMContentLoaded', initialize);
+    window.addEventListener('beforeunload', () => {
+      clearInterval(timerInterval);
+      observer.disconnect();
+    });
+    if ('performance' in window) {
+      window.addEventListener('load', () => {
+        const loadTime = performance.now();
+        console.log(`Page loaded in ${Math.round(loadTime)}ms`);
+      });
+    }
+  </script>
+</body>
+</html>
